@@ -100,7 +100,11 @@
                                     {% for field in section.fields %}
                                         {% with "konto."|add:field.label as transkey %}
                                         {% with key|add:"."|add:field.label as fullfield %}
-                                            <option value="{{ field.label }}" {% if fullfield not in form.hidden.value %}selected="selected"{% endif %}>{% translate transkey %}</option>
+                                            <option value="{{ field.label }}" {% if fullfield not in form.hidden.value %}selected="selected"{% endif %}>
+                                                {% autoescape off %}
+                                                {% translate transkey %}
+                                                {% endautoescape %}
+                                            </option>
                                         {% endwith %}
                                         {% endwith %}
                                     {% endfor %}
