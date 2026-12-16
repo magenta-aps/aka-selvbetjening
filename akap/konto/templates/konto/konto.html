@@ -11,8 +11,8 @@
     <link rel="stylesheet" type="text/css" href="{% static 'css/print.css' %}" nonce="{{request.csp_nonce}}"/>
     <script src="{% static 'js/form.js' %}"></script>
 
-    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/jquery.sumoselect/3.0.2/sumoselect.min.css">
-    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery.sumoselect/3.0.2/jquery.sumoselect.min.js"></script>
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/jquery.sumoselect/3.4.9/sumoselect.min.css">
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery.sumoselect/3.4.9/jquery.sumoselect.min.js"></script>
 
     {% if sections %}
         <link rel="stylesheet" type="text/css" href="//cdn.datatables.net/1.10.20/css/jquery.dataTables.min.css"/>
@@ -100,7 +100,11 @@
                                     {% for field in section.fields %}
                                         {% with "konto."|add:field.label as transkey %}
                                         {% with key|add:"."|add:field.label as fullfield %}
-                                            <option value="{{ field.label }}" {% if fullfield not in form.hidden.value %}selected="selected"{% endif %}>{% translate transkey %}</option>
+                                            <option value="{{ field.label }}" {% if fullfield not in form.hidden.value %}selected="selected"{% endif %}>
+                                                {% autoescape off %}
+                                                {% translate transkey %}
+                                                {% endautoescape %}
+                                            </option>
                                         {% endwith %}
                                         {% endwith %}
                                     {% endfor %}
