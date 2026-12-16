@@ -20,7 +20,7 @@ psycopg==3.2.12
 pytest-django==4.9.0
 WeasyPrint==63.0
 python-dateutil==2.9.0.post0
-coverage==7.6.4
+coverage==7.18.0
 gl-mitid==1.9.6
 python-magic==0.4.27
 django-forms-dynamic==1.0.0
