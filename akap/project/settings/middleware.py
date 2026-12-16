@@ -9,7 +9,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django_mitid_auth.middleware.LoginManager",
+    "django_mitid_auth.session_timeout.SessionTimeoutMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "csp.middleware.CSPMiddleware",
-    "django_session_timeout.middleware.SessionTimeoutMiddleware",
 ]
