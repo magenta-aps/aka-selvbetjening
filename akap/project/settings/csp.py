@@ -22,4 +22,5 @@ CSP_IMG_SRC = (
     "'self'",
     "data:",
     "www.sullissivik.gl",
+    "cdn.datatables.net",
 )

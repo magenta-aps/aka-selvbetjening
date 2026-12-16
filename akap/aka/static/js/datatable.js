@@ -41,7 +41,6 @@ $(function(){
             showColumns = $this.val(),
             hash = {};
 
-        console.log("showColumns",showColumns);
         for (var i=0; i<showColumns.length; i++) {
             hash[showColumns[i]] = true;
         }
