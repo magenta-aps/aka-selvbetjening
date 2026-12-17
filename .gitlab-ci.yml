@@ -85,7 +85,7 @@ variables:
 .lint-default: &lint-default
   stage: lint
   needs: []
-  image: python:3.12
+  image: python:3.15
 
 Lint Commits:
   extends: .lint:commits
